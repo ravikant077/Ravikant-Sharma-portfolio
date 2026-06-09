@@ -1,0 +1,386 @@
+cat > /mnt/user-data/outputs/Ravikant_Sharma_Portfolio.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravikant Sharma — Data Entry Portfolio</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0f1117;
+  color: #e8eaf6;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 45%, #0a3d7a 100%);
+  padding: 56px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,0.03) 60px,rgba(255,255,255,0.03) 61px);
+}
+.avatar {
+  width:96px; height:96px;
+  background: linear-gradient(135deg,#42a5f5,#1e88e5);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:38px; font-weight:900; color:#fff;
+  margin:0 auto 18px;
+  border:3px solid rgba(255,255,255,0.3);
+  position:relative; z-index:1;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+.hero h1 {
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  font-weight:800; letter-spacing:1px; color:#fff;
+  position:relative; z-index:1;
+}
+.hero h1 span { color:#64b5f6; }
+.tagline {
+  margin-top:10px; font-size:clamp(0.82rem,2.5vw,1rem);
+  color:#90caf9; position:relative; z-index:1; letter-spacing:0.4px;
+}
+.badges {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:8px; margin-top:20px; position:relative; z-index:1;
+}
+.badge {
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  color:#e3f2fd;
+  padding:5px 13px; border-radius:20px;
+  font-size:clamp(0.68rem,2vw,0.78rem); font-weight:600;
+}
+.badge.green { background:rgba(46,125,50,0.5); border-color:#4caf50; color:#a5d6a7; }
+
+/* ── STATS ── */
+.stats {
+  display:flex; justify-content:center;
+  background:#1a237e; border-bottom:2px solid #283593;
+}
+.stat {
+  flex:1; max-width:200px; text-align:center;
+  padding:16px 8px; border-right:1px solid #283593;
+}
+.stat:last-child { border-right:none; }
+.stat .num { font-size:clamp(1.2rem,4vw,1.6rem); font-weight:800; color:#64b5f6; }
+.stat .lbl { font-size:clamp(0.6rem,1.8vw,0.7rem); color:#90caf9; margin-top:3px; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ── LAYOUT WRAPPER ── */
+.wrap { max-width:900px; margin:0 auto; padding:36px 20px; }
+
+/* Desktop: 2-column cards */
+@media(min-width:700px) {
+  .cards-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .cards-grid .work-card { margin-bottom:0; }
+  .skills-grid { grid-template-columns:repeat(3,1fr); }
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size:0.72rem; text-transform:uppercase; letter-spacing:2px;
+  color:#42a5f5; font-weight:700; margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.section-title::after { content:''; flex:1; height:1px; background:#1e3a5f; }
+
+/* ── WORK CARDS ── */
+.work-card {
+  background:#161b2e; border:1px solid #1e3a5f;
+  border-radius:14px; margin-bottom:16px; overflow:hidden;
+  transition:transform 0.2s, box-shadow 0.2s;
+  display:flex; flex-direction:column;
+}
+.work-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 36px rgba(21,101,192,0.28);
+  border-color:#1565c0;
+}
+.card-header {
+  display:flex; align-items:center;
+  padding:16px 18px 12px; gap:13px;
+}
+.card-icon {
+  width:46px; height:46px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; flex-shrink:0;
+}
+.icon-green  { background:rgba(27,94,32,0.5);  border:1px solid #2e7d32; }
+.icon-red    { background:rgba(183,28,28,0.4); border:1px solid #c62828; }
+.icon-orange { background:rgba(230,81,0,0.4);  border:1px solid #e65100; }
+.card-title { font-size:clamp(0.9rem,2.5vw,1rem); font-weight:700; color:#e8eaf6; }
+.card-sub   { font-size:0.76rem; color:#78909c; margin-top:2px; }
+.card-arrow { margin-left:auto; color:#42a5f5; font-size:1.1rem; transition:transform 0.2s; }
+.work-card:hover .card-arrow { transform:translateX(4px); }
+
+.card-body { padding:0 18px 16px; flex:1; display:flex; flex-direction:column; }
+.card-desc { font-size:0.8rem; color:#90a4ae; line-height:1.65; margin-bottom:12px; }
+
+.before-after { display:flex; gap:8px; margin-top:10px; }
+.ba-box { flex:1; border-radius:8px; padding:10px 11px; font-size:0.73rem; }
+.ba-before { background:rgba(183,28,28,0.15); border:1px solid #c62828; }
+.ba-after  { background:rgba(27,94,32,0.15);  border:1px solid #2e7d32; }
+.ba-label  { font-weight:700; font-size:0.68rem; letter-spacing:0.5px; margin-bottom:5px; }
+.ba-before .ba-label { color:#ef9a9a; }
+.ba-after  .ba-label { color:#81c784; }
+.ba-item   { color:#b0bec5; line-height:1.75; }
+
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.tag  { font-size:0.7rem; padding:3px 10px; border-radius:12px; font-weight:600; }
+.tag-green { background:rgba(27,94,32,0.4);  color:#81c784; border:1px solid #2e7d32; }
+.tag-blue  { background:rgba(13,71,161,0.4); color:#90caf9; border:1px solid #1565c0; }
+.tag-red   { background:rgba(183,28,28,0.4); color:#ef9a9a; border:1px solid #c62828; }
+
+.open-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  margin-top:14px; padding:10px 20px;
+  background:linear-gradient(135deg,#1565c0,#1e88e5);
+  color:#fff; border-radius:9px;
+  font-size:0.82rem; font-weight:700; text-decoration:none;
+  transition:opacity 0.2s, transform 0.15s;
+  align-self:flex-start;
+}
+.open-btn:hover { opacity:0.88; transform:translateY(-1px); }
+
+/* ── CERT ── */
+.cert-card {
+  background:linear-gradient(135deg,rgba(27,94,32,0.25),rgba(13,71,161,0.2));
+  border:1px solid #2e7d32; border-radius:14px;
+  padding:20px; display:flex; align-items:center; gap:16px;
+}
+.cert-icon  { font-size:38px; flex-shrink:0; }
+.cert-title { font-size:clamp(0.85rem,2.5vw,0.95rem); font-weight:700; color:#a5d6a7; }
+.cert-sub   { font-size:0.76rem; color:#78909c; margin-top:3px; }
+.cert-reg   { font-size:0.7rem; color:#42a5f5; margin-top:6px; font-weight:600; }
+
+/* ── SKILLS ── */
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.skill-item  { background:#161b2e; border:1px solid #1e3a5f; border-radius:9px; padding:12px 14px; }
+.skill-name  { font-size:0.8rem; font-weight:600; color:#e8eaf6; margin-bottom:7px; }
+.skill-bar   { height:4px; background:#1e3a5f; border-radius:2px; overflow:hidden; }
+.skill-fill  { height:100%; border-radius:2px; background:linear-gradient(90deg,#1565c0,#42a5f5); }
+.skill-level { font-size:0.67rem; color:#42a5f5; margin-top:4px; text-align:right; }
+
+/* ── FOOTER ── */
+.footer {
+  background:#0d1b2a; border-top:1px solid #1e3a5f;
+  text-align:center; padding:28px 20px;
+}
+.footer-name  { font-size:1rem; font-weight:700; color:#64b5f6; }
+.footer-sub   { margin-top:7px; font-size:0.76rem; color:#546e7a; }
+.footer-sub a { color:#42a5f5; text-decoration:none; }
+
+/* ── MOBILE TWEAKS ── */
+@media(max-width:480px) {
+  .hero { padding:40px 16px 36px; }
+  .stats { flex-wrap:wrap; }
+  .stat  { min-width:50%; border-bottom:1px solid #283593; }
+  .before-after { flex-direction:column; }
+  .cert-card { flex-direction:column; text-align:center; }
+  .open-btn  { align-self:stretch; justify-content:center; }
+  .wrap { padding:28px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="avatar">RS</div>
+  <h1>Ravikant <span>Sharma</span></h1>
+  <p class="tagline">Data Entry Specialist &nbsp;·&nbsp; Excel Expert &nbsp;·&nbsp; Data Cleaning Pro</p>
+  <div class="badges">
+    <span class="badge green">✅ Flipkart SCOA Certified</span>
+    <span class="badge">📍 India</span>
+    <span class="badge">⚡ 24hr Delivery</span>
+    <span class="badge">🎓 B.Tech Student</span>
+    <span class="badge">💼 1 Year Experience</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="num">100%</div><div class="lbl">Accuracy</div></div>
+  <div class="stat"><div class="num">3</div><div class="lbl">Work Samples</div></div>
+  <div class="stat"><div class="num">24hr</div><div class="lbl">Delivery</div></div>
+  <div class="stat"><div class="num">1 Yr</div><div class="lbl">Experience</div></div>
+</div>
+
+<!-- WORK SAMPLES -->
+<div class="wrap">
+  <div class="section-title">Work Samples</div>
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="work-card">
+      <div class="card-header">
+        <div class="card-icon icon-green">🧹</div>
+        <div>
+          <div class="card-title">Data Cleaning & Formatting</div>
+          <div class="card-sub">150 rows &nbsp;·&nbsp; Customer Database</div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Cleaned 150 rows of raw customer data — removed duplicates, fixed emails, standardized phones, corrected city names and name casing. Delivered error-free Excel sheet with a before/after summary.</div>
+        <div class="before-after">
+          <div class="ba-box ba-before">
+            <div class="ba-label">❌ BEFORE</div>
+            <div class="ba-item">• Mixed case names<br>• Wrong email format<br>• Duplicate records<br>• Bad phone format<br>• Inconsistent cities</div>
+          </div>
+          <div class="ba-box ba-after">
+            <div class="ba-label">✅ AFTER</div>
+            <div class="ba-item">• Proper Name Case<br>• Valid emails fixed<br>• Duplicates removed<br>• Standard 10-digit<br>• Uniform city names</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag tag-blue">Excel</span>
+          <span class="tag tag-green">Data Cleaning</span>
+          <span class="tag tag-green">Formatting</span>
+          <span class="tag tag-red">Duplicate Removal</span>
+        </div>
+        <a class="open-btn" href="https://docs.google.com/spreadsheets/d/1qLw5FdnYDGz4lxeOUGGWRR7P-6glYg2a/edit?usp=drivesdk&ouid=107732222459648597047&rtpof=true&sd=true" target="_blank">📂 Open File →</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="work-card">
+      <div class="card-header">
+        <div class="card-icon icon-red">🔍</div>
+        <div>
+          <div class="card-title">Duplicate Record Removal</div>
+          <div class="card-sub">120 rows &nbsp;·&nbsp; E-Commerce Product Data</div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Identified and removed all duplicate product records from a 120-row Flipkart-style dataset. Highlighted duplicates in red, kept unique records only, delivered a clean summary report.</div>
+        <div class="before-after">
+          <div class="ba-box ba-before">
+            <div class="ba-label">❌ BEFORE</div>
+            <div class="ba-item">• 120 total rows<br>• ~25 duplicates<br>• Highlighted red<br>• Repeated IDs<br>• Wasted storage</div>
+          </div>
+          <div class="ba-box ba-after">
+            <div class="ba-label">✅ AFTER</div>
+            <div class="ba-item">• 95 unique records<br>• Zero duplicates<br>• Clean product list<br>• Unique IDs only<br>• Summary report</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag tag-blue">Excel</span>
+          <span class="tag tag-red">Duplicate Removal</span>
+          <span class="tag tag-green">E-Commerce Data</span>
+          <span class="tag tag-blue">Product Listing</span>
+        </div>
+        <a class="open-btn" href="https://docs.google.com/spreadsheets/d/1DVqycNyePBj9nmcZdLGEbvCv7eAvtPWQ/edit?usp=drivesdk&ouid=107732222459648597047&rtpof=true&sd=true" target="_blank">📂 Open File →</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="work-card">
+      <div class="card-header">
+        <div class="card-icon icon-orange">📊</div>
+        <div>
+          <div class="card-title">Sales Data Formatting & Report</div>
+          <div class="card-sub">130 rows &nbsp;·&nbsp; Monthly Sales Data</div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Transformed 130 rows of raw unformatted sales data into a professional Excel report — fixed dates, standardized names, added color coding, status column, and grand total. Ready for presentations.</div>
+        <div class="before-after">
+          <div class="ba-box ba-before">
+            <div class="ba-label">❌ BEFORE</div>
+            <div class="ba-item">• Raw date format<br>• Mixed case names<br>• No status column<br>• No color coding<br>• No totals row</div>
+          </div>
+          <div class="ba-box ba-after">
+            <div class="ba-label">✅ AFTER</div>
+            <div class="ba-item">• DD-MMM-YY format<br>• Proper name case<br>• Status added<br>• Color coded rows<br>• Grand total row</div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag tag-blue">Excel</span>
+          <span class="tag tag-green">Data Formatting</span>
+          <span class="tag tag-blue">Sales Report</span>
+          <span class="tag tag-green">Color Coding</span>
+        </div>
+        <a class="open-btn" href="https://docs.google.com/spreadsheets/d/1kcG5MYficZGgUhJjV6TSdWIib6ic3fl-/edit?usp=drivesdk&ouid=107732222459648597047&rtpof=true&sd=true" target="_blank">📂 Open File →</a>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+</div><!-- /wrap -->
+
+<!-- CERTIFICATION -->
+<div class="wrap" style="padding-top:0">
+  <div class="section-title">Certification</div>
+  <div class="cert-card">
+    <div class="cert-icon">🏆</div>
+    <div>
+      <div class="cert-title">Flipkart Supply Chain Operations Academy</div>
+      <div class="cert-sub">SCOA Data Entry Operator (DEO) Training Program</div>
+      <div class="cert-sub" style="margin-top:2px">Exemplary Performance &nbsp;·&nbsp; June 2026</div>
+      <div class="cert-reg">REG991684</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="wrap" style="padding-top:0">
+  <div class="section-title">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-name">Microsoft Excel</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      <div class="skill-level">Advanced</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Data Cleaning</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      <div class="skill-level">Expert</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Data Entry</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      <div class="skill-level">Expert</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Google Sheets</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      <div class="skill-level">Proficient</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Duplicate Removal</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+      <div class="skill-level">Expert</div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">Data Formatting</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      <div class="skill-level">Advanced</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-name">Ravikant Sharma</div>
+  <div class="footer-sub">
+    Data Entry Specialist &nbsp;·&nbsp; Flipkart SCOA Certified &nbsp;·&nbsp; Available on
+    <a href="https://www.fiverr.com" target="_blank">Fiverr</a>
+  </div>
+  <div class="footer-sub" style="margin-top:5px">© 2026 Ravikant Sharma</div>
+</div>
+
+</body>
+</html>
+HTMLEOF
+echo "Done"
